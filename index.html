@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Or</title>
+
+<!-- ฟอนต์สวย -->
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: 'Mali', cursive;
+    /* พื้นหลังลายตารางชมพูพาสเทล */
+    background-color: #fff3f7;
+    background-image:
+      linear-gradient(90deg, rgba(255,143,181,.17) 50%, transparent 50%),
+      linear-gradient(rgba(255,143,181,.17) 50%, transparent 50%);
+    background-size: 48px 48px;
+    overflow-x: hidden;
+  }
+  header { text-align: center; padding: 32px 16px 8px; }
+  header h1 {
+    margin: 0;
+    font-size: clamp(38px, 10vw, 72px);
+    line-height: 1.5;
+    color: #ee3f7a;
+    /* ขอบขาวแบบสติกเกอร์ */
+    text-shadow:
+      3px 0 #fff, -3px 0 #fff, 0 3px #fff, 0 -3px #fff,
+      2px 2px #fff, -2px -2px #fff, 2px -2px #fff, -2px 2px #fff,
+      0 8px 14px rgba(238,63,122,.35);
+  }
+  header h1::after {
+    content: "♡ ♡ ♡";
+    display: block;
+    font-size: 22px;
+    letter-spacing: 10px;
+    color: #ff86ad;
+    text-shadow: none;
+  }
+  main {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 32px 16px 56px;
+    position: relative;
+    z-index: 2;
+  }
+  .collage {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 48px;
+  }
+  /* กรอบรูปโพลารอยด์ */
+  .frame {
+    position: relative;
+    margin: 0;
+    width: min(380px, 82vw);
+    padding: 14px 14px 58px;
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 14px 34px rgba(214,70,130,.28);
+    transition: transform .35s cubic-bezier(.34,1.56,.64,1), box-shadow .3s;
+  }
+  .frame:nth-child(1) { transform: rotate(-5deg); }
+  .frame:nth-child(2) { transform: rotate(4deg); }
+  .frame:hover {
+    transform: rotate(0) scale(1.05);
+    box-shadow: 0 20px 46px rgba(214,70,130,.4);
+    z-index: 3;
+  }
+  /* เทปแปะรูป */
+  .frame::before {
+    content: "";
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    width: 120px;
+    height: 32px;
+    transform: translateX(-50%) rotate(-4deg);
+    background: rgba(255,226,122,.85);
+  }
+  .frame:nth-child(2)::before {
+    background: rgba(160,226,208,.85);
+    transform: translateX(-50%) rotate(5deg);
+  }
+  .frame::after {
+    content: "♥";
+    position: absolute;
+    bottom: 8px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 30px;
+    color: #ff6f9f;
+  }
+  .collage img {
+    display: block;
+    width: 100%;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  #lightbox {
+    position: fixed;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    inset: 0;
+    background: rgba(92,28,58,.82);
+    backdrop-filter: blur(6px);
+    z-index: 1000;
+    cursor: pointer;
+  }
+  #lightbox img {
+    max-width: 90%;
+    max-height: 88%;
+    border: 10px solid #fff;
+    border-radius: 20px;
+    box-shadow: 0 0 0 5px #ff9dbd, 0 24px 60px rgba(0,0,0,.45);
+    animation: pop .3s ease-out;
+  }
+  @keyframes pop { from { transform: scale(.85); opacity: 0; } }
+  .heart {
+    position: absolute;
+    animation: floatUp 3s linear forwards;
+    opacity: 0.8;
+    pointer-events: none;
+    z-index: 0;
+  }
+  @keyframes floatUp {
+    0% { transform: translateY(0) scale(1); opacity:0.8; }
+    50% { transform: translateY(-50px) scale(1.2); opacity:1; }
+    100% { transform: translateY(-120px) scale(1); opacity:0; }
+  }
+  .heart img { display: block; width: 1em; height: 1em; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>คนนี้ของเด้กกกก</h1>
+</header>
+
+<main>
+  <div class="collage">
+    <figure class="frame"><img src="P11.png" alt="แฟน1"></figure>
+    <figure class="frame"><img src="P15.png" alt="แฟน2"></figure>
+  </div>
+</main>
+
+<div id="lightbox" onclick="closeLightbox()">
+  <img src="" id="lightbox-img">
+</div>
+
+<script>
+  const collageImgs = document.querySelectorAll('.collage img');
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightbox-img');
+
+  collageImgs.forEach(img => {
+    img.addEventListener('click', () => {
+      lightbox.style.display = 'flex';
+      lightboxImg.src = img.src;
+    });
+  });
+
+  function closeLightbox() {
+    lightbox.style.display = 'none';
+  }
+
+  const heartEmojisDefault = ['❤️','🥰','🤍','😾','💞','🥺','😛'];
+  let heartEmojis = [...heartEmojisDefault];
+
+  setInterval(() => {
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    
+    const emojiIndex = Math.floor(Math.random() * heartEmojis.length);
+    // ใช้รูปอิโมจิแบบ iOS (ถ้าโหลดไม่ได้ จะใช้อิโมจิของเครื่องแทน)
+    const emoji = heartEmojis[emojiIndex];
+    const code = [...emoji].map(c => c.codePointAt(0).toString(16)).join('-');
+    const pic = new Image();
+    pic.alt = emoji;
+    pic.onerror = () => heart.textContent = emoji;
+    pic.src = `https://cdn.jsdelivr.net/npm/emoji-datasource-apple@15.1.2/img/apple/64/${code}.png`;
+    heart.appendChild(pic);
+    heartEmojis.splice(emojiIndex, 1);
+    if(heartEmojis.length === 0) heartEmojis = [...heartEmojisDefault];
+
+    heart.style.left = Math.random() * (window.innerWidth - 30) + 'px';
+    heart.style.top = Math.random() * (window.innerHeight - 30) + 'px';
+    heart.style.fontSize = (24 + Math.random() * 40) + 'px';
+
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 3000);
+  }, 400);
+</script>
+
+</body>
+</html>
